@@ -3,10 +3,7 @@ package org.example.manager;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
 import org.example.config.ui.mobile.MobileSetting;
-import org.example.config.ui.mobile.device.ApplicationSetting;
-import org.example.config.ui.mobile.device.DeviceSetting;
-import org.example.config.ui.mobile.device.VirtualDeviceSetting;
-import org.example.config.ui.mobile.device.WDASetting;
+import org.example.config.ui.mobile.device.*;
 import org.example.enums.DeviceType;
 
 import java.util.Optional;
@@ -15,8 +12,7 @@ import java.util.function.Consumer;
 import static io.appium.java_client.remote.IOSMobileCapabilityType.XCODE_ORG_ID;
 import static io.appium.java_client.remote.IOSMobileCapabilityType.XCODE_SIGNING_ID;
 import static java.time.Duration.ofSeconds;
-import static org.example.enums.DeviceType.CLOUD;
-import static org.example.enums.DeviceType.VIRTUAL;
+import static org.example.enums.DeviceType.*;
 import static org.example.sessions.ParallelSession.getSession;
 import static org.example.sessions.ParallelSession.setDriver;
 
@@ -36,8 +32,10 @@ class IOSManager implements IDriverManager {
         if (this.settings.getType () == CLOUD) {
             setupCloudMobileDriver (options, this.mobileSetting.getServer ()
                 .getTarget (), this.settings);
-        } else {
+        } else if (this.settings.getType () == VIRTUAL){
             setupLocalSimulatorOptions (options);
+        } else if (this.settings.getType () == REAL) {
+            setupLocalRealOptions (options);
         }
         setDriver (new IOSDriver (getSession ().getServiceManager ()
             .getServiceUrl (), options));
@@ -106,6 +104,28 @@ class IOSManager implements IDriverManager {
                                             final XCUITestOptions options) {
         if (deviceType == VIRTUAL) {
             options.setConnectHardwareKeyboard (virtualDevice.isConnectKeyboard ());
+            options.setSimulatorStartupTimeout (ofSeconds (virtualDevice.getLaunchTimeout ()));
+            options.setIsHeadless (virtualDevice.isHeadless ());
+        }
+    }
+
+    private void setupLocalRealOptions (final XCUITestOptions options) {
+        options.setAutoAcceptAlerts (this.settings.isGrantPermission ());
+        options.setAutoDismissAlerts (!this.settings.isGrantPermission ());
+        setupApplicationOptions (this.settings.getApplication (), options);
+        setupRealDeviceSetting (this.settings.getType (), this.settings.getRealDevice(), options);
+        options.setBundleId (this.settings.getApplication ()
+                .getBundleId ());
+        options.setClearSystemFiles (this.settings.isClearFiles ());
+        options.setNoReset (this.settings.isNoReset ());
+        options.setFullReset (this.settings.isFullReset ());
+        options.setMaxTypingFrequency (this.settings.getTypingSpeed ());
+        setWdaOptions (this.settings.getWda (), options);
+    }
+
+    private void setupRealDeviceSetting (final DeviceType deviceType, final RealDeviceSetting virtualDevice,
+                                            final XCUITestOptions options) {
+        if (deviceType == REAL) {
             options.setSimulatorStartupTimeout (ofSeconds (virtualDevice.getLaunchTimeout ()));
             options.setIsHeadless (virtualDevice.isHeadless ());
         }

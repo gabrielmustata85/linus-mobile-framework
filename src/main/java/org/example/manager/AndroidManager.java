@@ -12,8 +12,7 @@ import org.example.enums.TargetProviders;
 import static io.appium.java_client.Setting.IGNORE_UNIMPORTANT_VIEWS;
 import static java.time.Duration.ofSeconds;
 import static org.example.enums.AutomationType.UI_AUTOMATOR;
-import static org.example.enums.DeviceType.CLOUD;
-import static org.example.enums.DeviceType.VIRTUAL;
+import static org.example.enums.DeviceType.*;
 import static org.example.sessions.ParallelSession.getSession;
 import static org.example.sessions.ParallelSession.setDriver;
 
@@ -47,7 +46,7 @@ class AndroidManager implements IDriverManager {
 
     private void setAvdOptions (final UiAutomator2Options options, final DeviceType type,
         final VirtualDeviceSetting avd) {
-        if (type == VIRTUAL && avd != null) {
+        if (type == VIRTUAL || type == REAL  && avd != null) {
             options.setAvd (avd.getName ());
             options.setIsHeadless (avd.isHeadless ());
             options.setAvdLaunchTimeout (ofSeconds (avd.getLaunchTimeout ()));

@@ -1,4 +1,4 @@
-package saucedemo.actions;
+package example.actions;
 
 import org.example.enums.PlatformType;
 
@@ -10,8 +10,8 @@ import static org.example.actions.elements.ElementActions.onElement;
 import static org.example.actions.elements.TextBoxActions.onTextBox;
 import static org.example.enums.PlatformType.WEB;
 import static org.example.sessions.ParallelSession.getSession;
-import static saucedemo.pages.HomePage.homePage;
-import static saucedemo.pages.LoginPage.loginPage;
+import static example.pages.HomePage.homePage;
+import static example.pages.LoginPage.loginPage;
 
 public class SauceDemoActions {
     private static final String       URL = "https://www.saucedemo.com";

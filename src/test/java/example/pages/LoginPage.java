@@ -1,4 +1,4 @@
-package saucedemo.pages;
+package example.pages;
 
 
 import lombok.Getter;

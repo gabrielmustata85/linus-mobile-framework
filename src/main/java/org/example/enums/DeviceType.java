@@ -11,5 +11,9 @@ public enum DeviceType {
     /**
      * Virtual device.
      */
-    VIRTUAL
+    VIRTUAL,
+    /**
+     * REAL device.
+     */
+    REAL
 }
