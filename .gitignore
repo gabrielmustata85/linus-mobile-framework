@@ -3,4 +3,4 @@
 /logs/
 /target/
 /test-output/
-/apps/
+/src/test/resources/apps/*
